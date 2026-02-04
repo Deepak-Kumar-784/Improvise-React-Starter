@@ -25,6 +25,9 @@
         (async function () {
             try {
                 const res = await fetch('src/App.jsx');
+                if (!res.ok) {
+                    throw new Error(`Failed to fetch App.jsx: ${res.status} ${res.statusText}. Please run this with a local server (VS Code Live Server, Python http.server, etc.)`);
+                }
                 let code = await res.text();
 
                 // Strip ES module syntax for browser compatibility
@@ -46,9 +49,16 @@
             } catch (err) {
                 console.error('Failed to load application:', err);
                 document.getElementById('root').innerHTML = `
-                    <div style="padding: 2rem; text-align: center; color: #d32f2f;">
+                    <div style="padding: 2rem; text-align: center; color: #d32f2f; font-family: Arial, sans-serif;">
                         <h2>Application Load Error</h2>
-                        <p>Check console for details</p>
+                        <p>This application requires a local server to run properly.</p>
+                        <h3>Quick Solutions:</h3>
+                        <ul style="text-align: left; max-width: 500px; margin: 0 auto;">
+                            <li><strong>VS Code:</strong> Right-click index.html → "Open with Live Server"</li>
+                            <li><strong>Python:</strong> Run <code>python -m http.server 8000</code> in project folder</li>
+                            <li><strong>Node.js:</strong> Run <code>npx serve .</code> in project folder</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-size: 0.9em; color: #666;">Error: ${err.message}</p>
                     </div>
                 `;
             }

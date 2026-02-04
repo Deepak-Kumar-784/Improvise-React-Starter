@@ -57,7 +57,7 @@ React-App-Accenture/
 
 ```bash
 # Navigate to project directory
-cd "C:\Users\Deepak\Desktop\React-App-Accenture"
+cd "path/to/your/React-App"
 
 # Start Python server
 python -m http.server 3000
@@ -174,7 +174,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Deepak Kumar Behera**
 
 - Email: deepak.k.behera@example.com
-- Phone: +91-9876543210
 - Location: Bhubaneswar, India
 
 ---
