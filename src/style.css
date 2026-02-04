@@ -1,0 +1,320 @@
+/* Basic styling for social media icons */
+footer ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+footer ul li a.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0f0f8 0%, #e8f4ff 100%);
+  text-decoration: none;
+  font-size: 13px;
+  color: #222;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 0.25s ease,
+    background-position 0.6s ease;
+}
+
+/* Hover/focus */
+footer ul li a.social-link:hover,
+footer ul li a.social-link:focus {
+  transform: translateY(-6px) rotate(-4deg) scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+/* Float animation */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+footer ul li a.social-link {
+  animation:
+    float 2.2s ease-in-out infinite,
+    entrance 0.6s ease forwards;
+  background-size: 200% 200%;
+}
+
+/* Staggered delays for a nicer effect */
+footer ul li:nth-child(1) a.social-link {
+  animation-delay: 0s;
+}
+footer ul li:nth-child(2) a.social-link {
+  animation-delay: 0.15s;
+}
+footer ul li:nth-child(3) a.social-link {
+  animation-delay: 0.3s;
+}
+footer ul li:nth-child(4) a.social-link {
+  animation-delay: 0.45s;
+}
+
+/* entrance animation */
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* subtle gradient shift on hover */
+footer ul li a.social-link:hover {
+  background-position: 100% 0;
+}
+
+/* bio / intro styles */
+.intro {
+  text-align: center;
+  margin: 1.2rem 0;
+}
+.intro .bio {
+  font-size: 1rem;
+  color: #333;
+  margin: 0.2rem 0;
+}
+.intro .location {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* --- Hero / background layout --- */
+html,
+body,
+.hero-root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family:
+    "Montserrat",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  color: #111;
+  /* Fallback gradient background if image doesn't load */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-image: url("../static/background.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* darken right/top slightly so text remains visible */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 0, 0, 0.25) 75%
+  );
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 1rem 2rem 4rem 2rem;
+}
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+.top-nav {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 32px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+.top-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+.top-nav li {
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+}
+
+.hero-name {
+  margin-top: 7rem;
+  font-family: "Lora", serif;
+  font-weight: 400;
+  line-height: 0.9;
+  color: #ffffff;
+  font-size: clamp(32px, 6vw, 100px);
+  letter-spacing: -1px;
+}
+
+.hero-name .first {
+  margin-top: -10rem;
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.hero-name .first:hover {
+  border: 2px solid white;
+  transform: translateY(1px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hero-name .second {
+  color: black;
+  display: inline-block;
+  position: relative;
+  left: 19rem;
+  top: -2rem;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.hero-name .second:hover {
+  border: 3px solid black;
+  transform: translateY(1px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hero-name .third {
+  display: inline-block;
+  position: relative;
+  top: -4rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.hero-name .third:hover {
+  border: 2px solid white;
+  transform: translateY(1px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hero-title {
+  position: absolute;
+  top: 25rem;
+  left: 2rem;
+  margin: 0;
+  font-size: clamp(20px, 2.8vw, 36px);
+  color: #ffffff;
+  font-family: "Lora", serif;
+  letter-spacing: 8px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 8px 15px black;
+  border: 2px solid white;
+}
+
+.scroll-down {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 36px;
+  z-index: 6;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+}
+.scroll-down .chev {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 22px;
+}
+
+/* Make sure content below hero has background white */
+.content {
+  background: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .hero-inner {
+    padding: 2rem 1rem;
+  }
+  .top-nav {
+    padding: 12px 16px;
+  }
+}
+
+/* Add a small pulse on focus to aid keyboard users */
+footer ul li a.social-link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.18);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  footer ul li a.social-link {
+    animation: none;
+    transition: none;
+  }
+}

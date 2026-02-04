@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deepak Kumar Behera - Portfolio</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- React 18 + ReactDOM (Latest stable versions) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Latest Babel standalone for JSX transpilation -->
+    <script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+
+    <script>
+        // Runtime loader: fetch src/App.jsx, transpile, and render
+        (async function () {
+            try {
+                const res = await fetch('src/App.jsx');
+                let code = await res.text();
+
+                // Strip ES module syntax for browser compatibility
+                code = code.replace(/import\s+React[\s\S]*?;?\n/, '');
+                code = code.replace(/export\s+default\s+App\s*;?/, '');
+
+                // Transpile JSX to JavaScript
+                const transformed = Babel.transform(code, {
+                    presets: ['react'],
+                    plugins: ['proposal-object-rest-spread']
+                }).code;
+
+                // Execute transformed code
+                eval(transformed);
+
+                // Render React app
+                const root = ReactDOM.createRoot(document.getElementById('root'));
+                root.render(React.createElement(App));
+            } catch (err) {
+                console.error('Failed to load application:', err);
+                document.getElementById('root').innerHTML = `
+                    <div style="padding: 2rem; text-align: center; color: #d32f2f;">
+                        <h2>Application Load Error</h2>
+                        <p>Check console for details</p>
+                    </div>
+                `;
+            }
+        })();
+    </script>
+</body>
+
+</html>
