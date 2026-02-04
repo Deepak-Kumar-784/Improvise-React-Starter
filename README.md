@@ -18,7 +18,7 @@ A modern, responsive portfolio website built with React, featuring a hero sectio
 ## 📁 Project Structure
 
 ```
-React-App-Accenture/
+React-Portfolio/
 ├── index.html              # Main HTML entry point with React CDN
 ├── src/
 │   ├── App.jsx             # Main React component
